@@ -1,0 +1,984 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDER TICKET</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --red:#ed2633;
+ --black:#090909;
+ --panel:#151515;
+ --paper:#f2efe8;
+ --muted:#999;
+}
+
+body{
+ background:
+ radial-gradient(circle at 85% 5%,#381014 0,transparent 28%),
+ var(--black);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
+ padding:20px;
+}
+
+.container{max-width:1150px;margin:auto}
+
+header{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:8px 0 22px;
+ border-bottom:1px solid #393939;
+ margin-bottom:25px;
+}
+
+.logo{
+ width:65px;
+ height:65px;
+ flex:0 0 65px;
+ display:grid;
+ place-items:center;
+ background:var(--red);
+ color:white;
+ border:3px solid white;
+ box-shadow:7px 7px 0 #65151c;
+ font-size:29px;
+ font-weight:1000;
+}
+
+.brand h1{
+ font-size:25px;
+ letter-spacing:2px;
+}
+
+.brand p{
+ color:var(--red);
+ font-size:10px;
+ letter-spacing:4px;
+ margin-top:6px;
+ font-weight:bold;
+}
+
+.top-label{
+ margin-left:auto;
+ color:#777;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+ gap:22px;
+ align-items:start;
+}
+
+.panel{
+ background:linear-gradient(145deg,#1a1a1a,#101010);
+ border:1px solid #333;
+ padding:22px;
+ box-shadow:9px 9px 0 #030303;
+ min-width:0;
+}
+
+.panel-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:20px;
+ padding-bottom:14px;
+ border-bottom:1px solid #393939;
+}
+
+.panel-head h2{
+ font-size:15px;
+ letter-spacing:1.5px;
+}
+
+.panel-head span{
+ color:var(--red);
+ font-size:10px;
+}
+
+label{
+ display:block;
+ color:#aaa;
+ font-size:11px;
+ font-weight:bold;
+ margin:15px 0 7px;
+ letter-spacing:.5px;
+}
+
+input,select,textarea{
+ display:block;
+ width:100%;
+ background:#090909;
+ color:white;
+ border:1px solid #3d3d3d;
+ padding:13px 14px;
+ font:14px Arial;
+ outline:none;
+ border-radius:3px;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--red);
+ box-shadow:0 0 0 2px #ed263322;
+}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
+ line-height:1.6;
+}
+
+.grid2{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.id-row{
+ display:flex;
+ gap:8px;
+}
+
+.id-row input{min-width:0}
+
+button{
+ border:0;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:1px;
+ padding:14px;
+ transition:.2s;
+}
+
+button:active{transform:translateY(2px)}
+
+.red-btn{background:var(--red);color:white}
+.red-btn:hover{background:#ff3d49}
+
+.gray-btn{
+ background:#292929;
+ color:white;
+ border:1px solid #444;
+}
+
+.gray-btn:hover{background:#383838}
+
+.full{width:100%;margin-top:12px}
+
+.wa-btn{
+ background:#16834a;
+ color:white;
+ width:100%;
+ margin-top:10px;
+}
+
+.wa-btn:disabled{
+ background:#292929;
+ color:#777;
+ border:1px solid #444;
+ cursor:not-allowed;
+}
+
+.status-line{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-size:10px;
+ color:#aaa;
+ margin-top:12px;
+}
+
+.dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#777;
+}
+
+.dot.ready{background:#20c878}
+
+.hint{
+ color:#888;
+ font-size:10px;
+ line-height:1.7;
+ margin-top:12px;
+}
+
+.preview-wrap{padding:4px}
+
+.preview-label{
+ color:#999;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:13px;
+}
+
+.ticket{
+ color:#111;
+ background:var(--paper);
+ padding:26px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:12px 12px 0 #4b1015;
+ border:5px solid #252525;
+}
+
+.ticket:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ opacity:.12;
+ background-image:radial-gradient(#111 1px,transparent 1px);
+ background-size:8px 8px;
+}
+
+.ticket-content{position:relative;z-index:1}
+
+.ticket-header{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ border-bottom:5px solid #111;
+ padding-bottom:17px;
+}
+
+.ticket-mark{
+ width:64px;
+ height:64px;
+ flex:0 0 64px;
+ background:var(--red);
+ color:white;
+ border:3px solid #111;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ font-weight:1000;
+ box-shadow:4px 4px 0 #111;
+}
+
+.ticket-heading h2{
+ font-size:clamp(19px,3vw,28px);
+ letter-spacing:-1px;
+ font-weight:1000;
+}
+
+.ticket-heading p{
+ color:#d51f2b;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+
+.ticket-no{
+ margin:20px 0;
+ background:#111;
+ color:white;
+ padding:15px;
+ text-align:center;
+ font:bold 15px monospace;
+ letter-spacing:2px;
+ overflow-wrap:anywhere;
+}
+
+.ticket-tag{
+ display:inline-block;
+ background:#111;
+ color:white;
+ padding:6px 10px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.ticket-section{margin:20px 0}
+
+.ticket-section h3{
+ font-size:10px;
+ color:#d51f2b;
+ letter-spacing:2px;
+ font-weight:1000;
+ margin-bottom:8px;
+}
+
+.ticket-section p{
+ font-size:15px;
+ font-weight:700;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+
+.ticket-section .muted{
+ color:#555;
+ font-size:12px;
+ margin-top:3px;
+}
+
+.ticket-separator{
+ border:0;
+ border-top:2px dashed #777;
+ margin:17px 0;
+}
+
+.ticket-bottom{
+ margin-top:25px;
+ padding-top:15px;
+ border-top:5px solid #111;
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:10px;
+}
+
+.ticket-bottom strong{
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.ticket-bottom span{
+ font-size:9px;
+ color:#555;
+}
+
+.price{
+ font-size:25px!important;
+ font-weight:1000!important;
+}
+
+.priority{
+ display:inline-block;
+ background:var(--red);
+ color:white;
+ padding:8px 12px;
+ font-size:11px;
+ font-weight:1000;
+}
+
+.preview-note{
+ color:#777;
+ font-size:10px;
+ line-height:1.6;
+ margin-top:17px;
+}
+
+@media(max-width:800px){
+ body{padding:13px}
+ .layout{grid-template-columns:1fr}
+ .panel{padding:16px}
+ .top-label{display:none}
+}
+
+@media(max-width:380px){
+ .grid2{grid-template-columns:1fr}
+ .ticket{padding:17px}
+ .ticket-mark{
+  width:52px;
+  height:52px;
+  flex-basis:52px;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">OT</div>
+ <div class="brand">
+  <h1>ORDER TICKET</h1>
+  <p>CREATE YOUR TICKET</p>
+ </div>
+ <div class="top-label">ORDER MANAGEMENT</div>
+</header>
+
+<div class="layout">
+
+<!-- FORM -->
+<section class="panel">
+
+ <div class="panel-head">
+  <h2>CREATE ORDER</h2>
+  <span>01 / FORM</span>
+ </div>
+
+ <label>Nama Pengirim</label>
+ <input id="sender" placeholder="Masukkan nama pengirim">
+
+ <label>Nomor WhatsApp Pengirim</label>
+ <input id="senderPhone" placeholder="08xxxxxxxxxx" inputmode="tel">
+
+ <label>Nama Penerima</label>
+ <input id="receiver" placeholder="Masukkan nama penerima">
+
+ <label>Nama Pesanan</label>
+ <input id="order" placeholder="Nama atau detail pesanan">
+
+ <div class="grid2">
+  <div>
+   <label>Tanggal</label>
+   <input id="date" type="date">
+  </div>
+
+  <div>
+   <label>Harga / Total</label>
+   <input id="price" placeholder="Rp 50.000">
+  </div>
+ </div>
+
+ <label>Prioritas Pesanan</label>
+ <select id="priority">
+  <option value="NORMAL">NORMAL</option>
+  <option value="PRIORITAS">PRIORITAS</option>
+  <option value="URGENT">URGENT</option>
+ </select>
+
+ <label>Catatan Pesanan</label>
+ <textarea id="note" placeholder="Tuliskan catatan pesanan di sini..."></textarea>
+
+ <label>Ticket ID</label>
+ <div class="id-row">
+  <input id="ticketId" readonly>
+  <button type="button" class="gray-btn" id="copyBtn">COPY</button>
+ </div>
+
+ <button type="button" class="gray-btn full" id="generateBtn">
+  GENERATE NEW ID
+ </button>
+
+ <button type="button" class="red-btn full" id="downloadBtn">
+  DOWNLOAD ORDER TICKET PNG
+ </button>
+
+ <button type="button" class="wa-btn" id="whatsappBtn" disabled>
+  DOWNLOAD TICKET FIRST
+ </button>
+
+ <div class="status-line">
+  <span class="dot" id="statusDot"></span>
+  <span id="downloadStatus">Tiket belum diunduh.</span>
+ </div>
+
+ <p class="hint">
+  WhatsApp hanya bisa digunakan setelah tiket diunduh.
+  Jika data pesanan berubah, kamu harus mengunduh ulang tiket.
+  Gambar PNG perlu dilampirkan secara manual di WhatsApp.
+ </p>
+
+</section>
+
+<!-- PREVIEW -->
+<section class="panel">
+
+ <div class="panel-head">
+  <h2>TICKET PREVIEW</h2>
+  <span>02 / LIVE VIEW</span>
+ </div>
+
+ <div class="preview-wrap">
+  <div class="preview-label">LIVE ORDER DOCUMENT</div>
+
+  <div class="ticket" id="ticket">
+   <div class="ticket-content">
+
+    <div class="ticket-header">
+     <div class="ticket-mark">OT</div>
+     <div class="ticket-heading">
+      <h2>ORDER TICKET</h2>
+      <p>FOR YOU</p>
+     </div>
+    </div>
+
+    <div class="ticket-no" id="vId">OT-00000000-XXXXXX</div>
+
+    <div class="ticket-section">
+     <h3>01 / SENDER</h3>
+     <p id="vSender">-</p>
+     <p class="muted" id="vSenderPhone">-</p>
+    </div>
+
+    <hr class="ticket-separator">
+
+    <div class="ticket-section">
+     <h3>02 / RECEIVER</h3>
+     <p id="vReceiver">-</p>
+    </div>
+
+    <hr class="ticket-separator">
+
+    <div class="ticket-section">
+     <h3>03 / ORDER DETAILS</h3>
+     <p id="vOrder">-</p>
+    </div>
+
+    <div class="ticket-section">
+     <h3>04 / ORDER DATE</h3>
+     <p id="vDate">-</p>
+    </div>
+
+    <div class="ticket-section">
+     <h3>05 / PRIORITY</h3>
+     <span class="priority" id="vPriority">NORMAL</span>
+    </div>
+
+    <div class="ticket-section">
+     <h3>06 / TOTAL PRICE</h3>
+     <p class="price" id="vPrice">-</p>
+    </div>
+
+    <div class="ticket-section">
+     <h3>07 / NOTES</h3>
+     <p id="vNote">-</p>
+    </div>
+
+    <div class="ticket-bottom">
+     <strong>ORDER TICKET</strong>
+     <span>KEEP THIS DOCUMENT</span>
+    </div>
+
+   </div>
+  </div>
+ </div>
+
+ <p class="preview-note">
+  PREVIEW ONLY — Gambar tiket akan dibuat dalam resolusi tinggi
+  berdasarkan seluruh informasi yang kamu masukkan.
+ </p>
+
+</section>
+</div>
+</div>
+
+<script>
+"use strict";
+
+/* =================================
+   WHATSAPP CONFIGURATION
+   UBAH NOMOR DI BAGIAN INI SAJA.
+   Gunakan kode negara 62 tanpa tanda +.
+================================= */
+
+const WHATSAPP_TARGET = "62895385629167";
+
+/* =================================
+   APP STATE
+================================= */
+
+let downloadReady = false;
+let downloadedSnapshot = "";
+
+/* =================================
+   HELPERS
+================================= */
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+ "sender","senderPhone","receiver",
+ "order","date","price","priority","note"
+];
+
+function getData(){
+ const data = {};
+ fields.forEach(id => data[id] = $(id).value.trim());
+ data.ticketId = $("ticketId").value;
+ return data;
+}
+
+function snapshot(){
+ return JSON.stringify(getData());
+}
+
+function escapeText(value){
+ return String(value ?? "");
+}
+
+function wrapText(ctx,text,maxWidth){
+ const words = text.split(/\s+/);
+ const lines = [];
+ let line = "";
+
+ for(const word of words){
+  const test = line ? line + " " + word : word;
+
+  if(ctx.measureText(test).width > maxWidth && line){
+   lines.push(line);
+   line = word;
+  }else{
+   line = test;
+  }
+ }
+
+ if(line) lines.push(line);
+ return lines;
+}
+
+/* =================================
+   TICKET ID
+================================= */
+
+function newId(){
+ const time = Date.now().toString().slice(-8);
+ const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ let random = "";
+
+ for(let i=0;i<6;i++){
+  random += chars[Math.floor(Math.random()*chars.length)];
+ }
+
+ $("ticketId").value = `OT-${time}-${random}`;
+ invalidateDownload();
+ updatePreview();
+}
+
+/* =================================
+   LIVE PREVIEW
+================================= */
+
+function updatePreview(){
+ $("vId").textContent = $("ticketId").value || "-";
+ $("vSender").textContent = $("sender").value || "-";
+ $("vSenderPhone").textContent = $("senderPhone").value || "-";
+ $("vReceiver").textContent = $("receiver").value || "-";
+ $("vOrder").textContent = $("order").value || "-";
+ $("vDate").textContent = $("date").value || "-";
+ $("vPriority").textContent = $("priority").value;
+ $("vPrice").textContent = $("price").value || "-";
+ $("vNote").textContent = $("note").value || "-";
+}
+
+/* =================================
+   DOWNLOAD STATE
+================================= */
+
+function invalidateDownload(){
+ downloadReady = false;
+ downloadedSnapshot = "";
+
+ $("whatsappBtn").disabled = true;
+ $("whatsappBtn").textContent = "DOWNLOAD TICKET FIRST";
+ $("downloadStatus").textContent = "Data berubah. Download ulang tiket.";
+ $("statusDot").classList.remove("ready");
+}
+
+function checkDataChange(){
+ updatePreview();
+
+ if(downloadReady && snapshot() !== downloadedSnapshot){
+  invalidateDownload();
+ }
+}
+
+fields.forEach(id=>{
+ $(id).addEventListener("input",checkDataChange);
+ $(id).addEventListener("change",checkDataChange);
+});
+
+/* =================================
+   COPY ID
+================================= */
+
+$("copyBtn").addEventListener("click",async()=>{
+ const id = $("ticketId").value;
+
+ try{
+  await navigator.clipboard.writeText(id);
+  alert("Ticket ID berhasil disalin.");
+ }catch(error){
+  const temp = document.createElement("textarea");
+  temp.value = id;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  temp.remove();
+  alert("Ticket ID disalin.");
+ }
+});
+
+/* =================================
+   GENERATE ID BUTTON
+================================= */
+
+$("generateBtn").addEventListener("click",newId);
+
+/* =================================
+   DRAW PNG
+================================= */
+
+function createTicketCanvas(data){
+ const canvas = document.createElement("canvas");
+ const ctx = canvas.getContext("2d");
+
+ const W = 1200;
+ const padding = 95;
+ const contentWidth = W - padding*2;
+
+ canvas.width = W;
+
+ // Measure content first to prevent note clipping.
+ ctx.font = "bold 35px Arial";
+
+ let y = 400;
+ const sections = [
+  ["01 / SENDER",data.sender],
+  ["SENDER CONTACT",data.senderPhone],
+  ["02 / RECEIVER",data.receiver],
+  ["03 / ORDER DETAILS",data.order],
+  ["04 / ORDER DATE",data.date],
+  ["05 / PRIORITY",data.priority],
+  ["06 / TOTAL PRICE",data.price],
+  ["07 / NOTES",data.note || "-"]
+ ];
+
+ const measured = [];
+
+ for(const [title,value] of sections){
+  const titleLines = wrapText(ctx,String(title),contentWidth);
+  const valueLines = wrapText(ctx,String(value || "-"),contentWidth);
+
+  measured.push({titleLines,valueLines});
+  y += 38 + titleLines.length*38 + valueLines.length*48 + 45;
+ }
+
+ const footerHeight = 130;
+ const height = Math.max(1500,y+footerHeight);
+
+ canvas.height = height;
+
+ // Background.
+ ctx.fillStyle = "#f2efe8";
+ ctx.fillRect(0,0,W,height);
+
+ // Halftone pattern.
+ ctx.fillStyle = "rgba(0,0,0,.09)";
+ for(let py=0;py<height;py+=17){
+  for(let px=0;px<W;px+=17){
+   ctx.beginPath();
+   ctx.arc(px,py,1.5,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+
+ // Outer frame.
+ ctx.strokeStyle = "#111";
+ ctx.lineWidth = 12;
+ ctx.strokeRect(35,35,W-70,height-70);
+
+ // Red accent.
+ ctx.fillStyle = "#ed2633";
+ ctx.fillRect(75,75,145,145);
+
+ ctx.strokeStyle="#111";
+ ctx.lineWidth=8;
+ ctx.strokeRect(75,75,145,145);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 85px Arial";
+ ctx.fillText("OT",98,177);
+
+ // Header.
+ ctx.fillStyle="#111";
+ ctx.font="bold 59px Arial";
+ ctx.fillText("ORDER TICKET",255,145);
+
+ ctx.fillStyle="#d51f2b";
+ ctx.font="bold 23px Arial";
+ ctx.fillText("CREATE YOUR TICKET",260,190);
+
+ // Ticket ID.
+ ctx.fillStyle="#111";
+ ctx.fillRect(75,265,W-150,100);
+
+ ctx.fillStyle="#fff";
+ ctx.textAlign="center";
+ ctx.font="bold 36px monospace";
+ ctx.fillText(data.ticketId, W/2,328);
+ ctx.textAlign="left";
+
+ // Sections.
+ y=430;
+
+ function drawSection(index){
+  const item = measured[index];
+
+  ctx.fillStyle="#d51f2b";
+  ctx.font="bold 24px Arial";
+
+  item.titleLines.forEach(line=>{
+   ctx.fillText(line,padding,y);
+   y+=38;
+  });
+
+  ctx.fillStyle="#111";
+  ctx.font="bold 35px Arial";
+
+  item.valueLines.forEach(line=>{
+   ctx.fillText(line,padding,y);
+   y+=48;
+  });
+
+  y+=28;
+
+  ctx.strokeStyle="#777";
+  ctx.lineWidth=2;
+  ctx.setLineDash([12,9]);
+  ctx.beginPath();
+  ctx.moveTo(padding,y);
+  ctx.lineTo(W-padding,y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  y+=45;
+ }
+
+ sections.forEach((section,index)=>{
+  drawSection(index);
+ });
+
+ // Footer.
+ ctx.fillStyle="#111";
+ ctx.fillRect(75,height-150,W-150,6);
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#111";
+ ctx.font="bold 24px Arial";
+ ctx.fillText("ORDER TICKET  •  KEEP THIS DOCUMENT",W/2,height-95);
+
+ ctx.font="16px Arial";
+ ctx.fillStyle="#555";
+ ctx.fillText(data.ticketId,W/2,height-62);
+
+ ctx.textAlign="left";
+
+ return canvas;
+}
+
+/* =================================
+   DOWNLOAD
+================================= */
+
+$("downloadBtn").addEventListener("click",async()=>{
+ const button = $("downloadBtn");
+ button.disabled = true;
+ button.textContent = "CREATING TICKET...";
+
+ try{
+  const data = getData();
+
+  if(!data.sender || !data.receiver || !data.order){
+   alert("Isi nama pengirim, nama penerima, dan detail pesanan.");
+   return;
+  }
+
+  const canvas = createTicketCanvas(data);
+
+  const blob = await new Promise(resolve=>{
+   canvas.toBlob(resolve,"image/png");
+  });
+
+  if(!blob){
+   throw new Error("Gagal membuat file PNG.");
+  }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = data.ticketId + ".png";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+  // Enable WhatsApp only after the PNG has been created
+  // and the browser download has been initiated.
+  downloadedSnapshot = snapshot();
+  downloadReady = true;
+
+  $("whatsappBtn").disabled = false;
+  $("whatsappBtn").textContent = "SEND VIA WHATSAPP";
+  $("downloadStatus").textContent = "Tiket dibuat dan download dimulai.";
+  $("statusDot").classList.add("ready");
+
+ }catch(error){
+  console.error(error);
+  alert("Gagal membuat tiket. Silakan coba lagi.");
+ }finally{
+  button.disabled = false;
+  button.textContent = "DOWNLOAD ORDER TICKET PNG";
+ }
+});
+
+/* =================================
+   WHATSAPP
+================================= */
+
+$("whatsappBtn").addEventListener("click",()=>{
+ if(!downloadReady || snapshot() !== downloadedSnapshot){
+  invalidateDownload();
+  alert("Download tiket terbaru terlebih dahulu.");
+  return;
+ }
+
+ const phone = WHATSAPP_TARGET.replace(/\D/g,"");
+
+ if(!phone || phone.length < 10){
+  alert("Nomor WhatsApp di konfigurasi belum valid.");
+  return;
+ }
+
+ const data = getData();
+
+ const message =
+`ORDER TICKET
+
+Halo ${data.receiver},
+
+Berikut detail pesanan:
+
+Ticket ID: ${data.ticketId}
+Pengirim: ${data.sender}
+Pesanan: ${data.order}
+Tanggal: ${data.date}
+Prioritas: ${data.priority}
+Total: ${data.price}
+
+Catatan:
+${data.note || "-"}
+
+Terima kasih.`;
+
+ const url =
+ "https://wa.me/" + phone +
+ "?text=" + encodeURIComponent(message);
+
+ window.open(url,"_blank","noopener");
+});
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+$("date").value = new Date().toISOString().slice(0,10);
+
+newId();
+updatePreview();
+invalidateDownload();
+
+</script>
+</body>
+</html>
